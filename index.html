@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apri YouTube...</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            padding: 50px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 30px;
+            background-color: #FF0000; /* Colore YouTube */
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        p { font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+
+    <h3>Ti stiamo portando sull'App di YouTube!</h3>
+    <p>Se non vedi l'App aprirsi entro pochi secondi, clicca il pulsante qui sotto.</p>
+    
+    <a id="manual-link" href="#" class="btn">Apri Canale YouTube</a>
+
+    <script>
+        // --- CONFIGURAZIONE YOUTUBE ---
+        const appUrl = "vnd.youtube://www.youtube.com/@FromdaVinciwithArt";
+        const webUrl = "https://www.youtube.com/@FromdaVinciwithArt";
+
+        // --- LOGICA DI REINDIRIZZAMENTO ---
+        document.getElementById("manual-link").href = webUrl;
+
+        function redirect() {
+            window.location.href = appUrl;
+            // Attende 1.5 secondi prima del fallback
+            setTimeout(function() {
+                // Controllo se la pagina è ancora visibile
+                if (!document.hidden) {
+                    window.location.href = webUrl;
+                }
+            }, 1500); 
+        }
+        
+        window.onload = function() {
+            redirect();
+        };
+    </script>
+</body>
+</html>
